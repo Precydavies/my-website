@@ -1,0 +1,3271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FMOGLOBAL - Home</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f8ff 0%, #fff5e6 100%);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            padding: 20px 40px;
+            background: linear-gradient(to right, #007c79, #00bfa5, #00a8a8);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(0, 124, 121, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #f28a1b 0%, #ff9f43 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 900;
+            color: white;
+            box-shadow: 0 4px 12px rgba(242, 138, 27, 0.3);
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            text-decoration: none;
+            font-size: 16px;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f28a1b;
+            transform: scale(1.05);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 700px;
+            background: linear-gradient(135deg, #007c79 0%, #00bfa5 25%, #0dd4c4 50%, #f28a1b 100%);
+            color: white;
+            text-align: center;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 100px 20px;
+            box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(242, 138, 27, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 900;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-buttons button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 12px;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, #f28a1b, #ff9f43);
+            color: white;
+        }
+
+        .cta-btn:hover {
+            background: linear-gradient(135deg, #d65c1e, #ff6b35);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(242, 138, 27, 0.4);
+        }
+
+        .cta-btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-btn-outline:hover {
+            background: white;
+            color: #007c79;
+            transform: translateY(-3px);
+        }
+
+        /* Floating elements */
+        .plane, .ship, .plane2, .plane3, .helicopter {
+            position: absolute;
+            opacity: 0.85;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .plane, .plane2, .plane3, .helicopter {
+            width: 90px;
+            animation: float 12s ease-in-out infinite;
+        }
+
+        .ship {
+            width: 100px;
+            animation: float 14s ease-in-out infinite;
+        }
+
+        .plane {
+            top: 15%;
+            left: -120px;
+            animation-delay: 0s;
+        }
+
+        .plane2 {
+            top: 50%;
+            right: -120px;
+            animation-delay: 3s;
+            animation-direction: reverse;
+        }
+
+        .plane3 {
+            top: 70%;
+            left: -120px;
+            animation-delay: 6s;
+            width: 70px;
+        }
+
+        .helicopter {
+            top: 30%;
+            right: -120px;
+            animation-delay: 4s;
+            animation: float-hover 8s ease-in-out infinite;
+            width: 100px;
+        }
+
+        .ship {
+            bottom: 5%;
+            right: -150px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(1400px) translateY(-30px); }
+            100% { transform: translateX(0) translateY(0); }
+        }
+
+        @keyframes float-hover {
+            0% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(300px) translateY(-40px); }
+            50% { transform: translateX(600px) translateY(-20px); }
+            75% { transform: translateX(900px) translateY(-40px); }
+            100% { transform: translateX(0) translateY(0); }
+        }
+
+        /* FEATURES SECTION */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 124, 121, 0.1);
+            transition: 0.3s ease;
+            border-top: 4px solid #00bfa5;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 124, 121, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #007c79;
+            font-size: 22px;
+            margin: 15px 0;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* SERVICES SECTION */
+        .services {
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f7ff 100%);
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: 42px;
+            color: #007c79;
+            margin-bottom: 60px;
+            font-weight: 900;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .service-item {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #f28a1b;
+            transition: 0.3s;
+        }
+
+        .service-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(242, 138, 27, 0.2);
+        }
+
+        .service-item h4 {
+            color: #f28a1b;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .service-item p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* STATS SECTION */
+        .stats {
+            background: linear-gradient(135deg, #007c79 0%, #00bfa5 100%);
+            padding: 60px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-box {
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 900;
+            color: #f28a1b;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+
+        /* WHY CHOOSE US */
+        .why-us {
+            padding: 80px 40px;
+            background: white;
+        }
+
+        .why-us h2 {
+            text-align: center;
+            font-size: 42px;
+            color: #007c79;
+            margin-bottom: 60px;
+            font-weight: 900;
+        }
+
+        .why-us-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .why-us-text ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .why-us-text li {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .why-us-text li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #f28a1b;
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .why-us-image {
+            text-align: center;
+        }
+
+        .why-us-image img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 124, 121, 0.2);
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            background: linear-gradient(135deg, #f28a1b 0%, #ff9f43 100%);
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-section button {
+            padding: 15px 40px;
+            font-size: 18px;
+            background: white;
+            color: #f28a1b;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-section button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #001d1c;
+            color: white;
+            padding: 60px 40px 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            color: #f28a1b;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #f28a1b;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #00bfa5;
+            padding-top: 30px;
+            color: #999;
+        }
+
+        /* Responsive - Tablet (768px and below) */
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+            }
+
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .nav-links a {
+                margin-left: 0;
+                font-size: 14px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .logo-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 18px;
+            }
+
+            .hero {
+                min-height: 500px;
+                padding: 60px 15px;
+            }
+
+            .hero-content h1 {
+                font-size: 28px;
+                margin-bottom: 15px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+
+            .hero-buttons button {
+                padding: 12px 20px;
+                font-size: 14px;
+                margin: 5px;
+            }
+
+            .plane, .plane2, .plane3, .helicopter {
+                width: 50px;
+            }
+
+            .ship {
+                width: 60px;
+            }
+
+            .features {
+                padding: 40px 15px;
+                gap: 20px;
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card {
+                padding: 25px 20px;
+            }
+
+            .feature-icon {
+                font-size: 36px;
+            }
+
+            .feature-card h3 {
+                font-size: 18px;
+            }
+
+            .services {
+                padding: 40px 15px;
+            }
+
+            .services h2 {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .service-item {
+                padding: 20px;
+            }
+
+            .service-item h4 {
+                font-size: 18px;
+            }
+
+            .stats {
+                padding: 40px 15px;
+                gap: 25px;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-number {
+                font-size: 36px;
+            }
+
+            .stat-label {
+                font-size: 14px;
+            }
+
+            .why-us {
+                padding: 40px 15px;
+            }
+
+            .why-us h2 {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+
+            .why-us-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .why-us-text li {
+                font-size: 16px;
+                margin-bottom: 15px;
+            }
+
+            .cta-section {
+                padding: 40px 15px;
+            }
+
+            .cta-section h2 {
+                font-size: 28px;
+                margin-bottom: 15px;
+            }
+
+            .cta-section p {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+
+            .cta-section button {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+
+            footer {
+                padding: 40px 15px 20px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                margin-bottom: 20px;
+            }
+
+            .footer-section h4 {
+                font-size: 16px;
+            }
+
+            .footer-section ul li {
+                font-size: 14px;
+            }
+        }
+
+        /* Responsive - Mobile Phones (480px and below) */
+        @media (max-width: 480px) {
+            body {
+                font-size: 13px;
+            }
+
+            .navbar {
+                padding: 12px 15px;
+                gap: 10px;
+            }
+
+            .nav-links {
+                gap: 8px;
+                flex-direction: column;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+                padding: 8px;
+            }
+
+            .logo {
+                font-size: 18px;
+                gap: 8px;
+            }
+
+            .logo-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+            }
+
+            .hero {
+                min-height: 400px;
+                padding: 40px 10px;
+            }
+
+            .hero-content h1 {
+                font-size: 22px;
+                margin-bottom: 10px;
+            }
+
+            .hero-content p {
+                font-size: 14px;
+                margin-bottom: 15px;
+            }
+
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero-buttons button {
+                padding: 12px 20px;
+                font-size: 14px;
+                margin: 0;
+                width: 100%;
+            }
+
+            .plane, .plane2, .plane3, .helicopter {
+                width: 40px;
+            }
+
+            .ship {
+                width: 50px;
+            }
+
+            .features {
+                padding: 30px 10px;
+                gap: 15px;
+            }
+
+            .feature-card {
+                padding: 20px 15px;
+                border-top: 3px solid #00bfa5;
+            }
+
+            .feature-icon {
+                font-size: 32px;
+                margin-bottom: 10px;
+            }
+
+            .feature-card h3 {
+                font-size: 16px;
+                margin: 10px 0;
+            }
+
+            .feature-card p {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+
+            .services {
+                padding: 30px 10px;
+            }
+
+            .services h2 {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .service-item {
+                padding: 15px;
+            }
+
+            .service-item h4 {
+                font-size: 16px;
+                margin-bottom: 8px;
+            }
+
+            .service-item p {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+
+            .stats {
+                padding: 30px 10px;
+                gap: 15px;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-number {
+                font-size: 28px;
+                margin-bottom: 5px;
+            }
+
+            .stat-label {
+                font-size: 12px;
+            }
+
+            .why-us {
+                padding: 30px 10px;
+            }
+
+            .why-us h2 {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .why-us-text li {
+                font-size: 14px;
+                margin-bottom: 12px;
+                padding-left: 30px;
+            }
+
+            .why-us-text li:before {
+                font-size: 20px;
+            }
+
+            .cta-section {
+                padding: 30px 10px;
+            }
+
+            .cta-section h2 {
+                font-size: 22px;
+                margin-bottom: 10px;
+            }
+
+            .cta-section p {
+                font-size: 14px;
+                margin-bottom: 15px;
+            }
+
+            .cta-section button {
+                padding: 12px 25px;
+                font-size: 14px;
+                width: 100%;
+                max-width: 250px;
+            }
+
+            footer {
+                padding: 30px 10px 15px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin-bottom: 15px;
+            }
+
+            .footer-section h4 {
+                font-size: 15px;
+                margin-bottom: 12px;
+            }
+
+            .footer-section ul li {
+                font-size: 13px;
+                margin-bottom: 8px;
+            }
+
+            .footer-bottom {
+                padding-top: 15px;
+                font-size: 12px;
+            }
+        }
+
+        /* Ultra Mobile (Small phones - 360px and below) */
+        @media (max-width: 360px) {
+            .navbar {
+                padding: 10px 12px;
+            }
+
+            .logo {
+                font-size: 16px;
+            }
+
+            .logo-icon {
+                width: 28px;
+                height: 28px;
+                font-size: 14px;
+            }
+
+            .hero {
+                min-height: 350px;
+                padding: 30px 8px;
+            }
+
+            .hero-content h1 {
+                font-size: 20px;
+            }
+
+            .hero-content p {
+                font-size: 13px;
+            }
+
+            .hero-buttons button {
+                padding: 10px 15px;
+                font-size: 12px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-number {
+                font-size: 24px;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .auth-btn {
+                width: 100%;
+                padding: 10px 15px;
+                font-size: 12px;
+            }
+        }
+
+        /* AUTH BUTTONS IN NAVBAR */
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .auth-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s ease;
+            font-size: 14px;
+        }
+
+        .signin-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .signin-btn:hover {
+            background: white;
+            color: #007c79;
+        }
+
+        .signup-btn {
+            background: linear-gradient(135deg, #f28a1b, #ff9f43);
+            color: white;
+        }
+
+        .signup-btn:hover {
+            background: linear-gradient(135deg, #d65c1e, #ff6b35);
+            transform: translateY(-2px);
+        }
+
+        /* MODAL STYLES */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-btn {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 0;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #007c79;
+        }
+
+        .modal h2 {
+            color: #007c79;
+            margin-bottom: 25px;
+            font-size: 28px;
+            clear: both;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #00bfa5;
+            box-shadow: 0 0 10px rgba(0, 191, 165, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: #999;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #007c79, #00bfa5);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #005a57, #008b82);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 124, 121, 0.3);
+        }
+
+        .toggle-form {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .toggle-form a {
+            color: #007c79;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid #007c79;
+        }
+
+        .toggle-form a:hover {
+            color: #f28a1b;
+            border-bottom-color: #f28a1b;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .remember-forgot input[type="checkbox"] {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .forgot-link {
+            color: #007c79;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .forgot-link:hover {
+            color: #f28a1b;
+        }
+
+        .success-message {
+            background: #e8f5e9;
+            color: #1b5e20;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4caf50;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #f44336;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* OTP INPUT STYLING */
+        #otpInput {
+            font-size: 32px !important;
+            font-weight: bold;
+            letter-spacing: 12px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            padding: 15px !important;
+            border: 3px solid #00bfa5 !important;
+        }
+
+        #otpInput:focus {
+            border-color: #007c79 !important;
+            box-shadow: 0 0 15px rgba(0, 191, 165, 0.4) !important;
+        }
+
+        #otpInput::placeholder {
+            letter-spacing: 4px;
+        }
+
+        #otpTimer {
+            text-align: center;
+            font-size: 14px;
+            margin: 10px 0 15px 0;
+        }
+
+        #resendBtn {
+            cursor: pointer;
+            color: #007c79;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid #007c79;
+            transition: 0.3s;
+        }
+
+        #resendBtn:hover {
+            color: #f28a1b;
+            border-bottom-color: #f28a1b;
+        }
+
+        #resendTimer {
+            color: #999;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+
+        /* TIMEZONE CLOCK STYLES */
+        .timezone-clock {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 124, 121, 0.2);
+            padding: 15px;
+            min-width: 280px;
+            z-index: 50;
+            border: 2px solid #00bfa5;
+        }
+
+        .timezone-clock.minimized {
+            min-width: auto;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        .timezone-clock h3 {
+            color: #007c79;
+            margin: 0 0 15px 0;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .timezone-clock.minimized h3 {
+            margin: 0;
+        }
+
+        .toggle-clock-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            color: #00bfa5;
+            padding: 0;
+        }
+
+        .timezone-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+        }
+
+        .timezone-item:last-child {
+            border-bottom: none;
+        }
+
+        .timezone-item.minimized {
+            display: none;
+        }
+
+        .timezone-name {
+            color: #333;
+            font-weight: 600;
+            min-width: 80px;
+        }
+
+        .timezone-time {
+            color: #f28a1b;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            min-width: 90px;
+            text-align: right;
+        }
+
+        .timezone-offset {
+            color: #999;
+            font-size: 11px;
+            margin-left: 10px;
+            min-width: 35px;
+            text-align: right;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 480px) {
+            .timezone-clock {
+                bottom: 10px;
+                right: 10px;
+                min-width: 250px;
+                padding: 12px;
+            }
+
+            .timezone-item {
+                font-size: 12px;
+                padding: 6px 0;
+            }
+
+            .timezone-name {
+                min-width: 70px;
+            }
+
+            .timezone-time {
+                min-width: 80px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .timezone-clock {
+                bottom: 8px;
+                right: 8px;
+                min-width: 220px;
+                padding: 10px;
+            }
+
+            .timezone-clock h3 {
+                font-size: 14px;
+            }
+
+            .timezone-item {
+                font-size: 11px;
+            }
+
+            .timezone-name {
+                min-width: 60px;
+            }
+
+            .timezone-time {
+                min-width: 70px;
+                font-size: 12px;
+            }
+        }
+    </style>
+    <style>
+    /* Scoped dashboard tracking styles */
+    #dash-tracking .search-form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+    #dash-tracking .form-group input{padding:10px;border:1px solid #e6e6e6;border-radius:8px}
+    #dash-tracking .tracking-info{background:linear-gradient(135deg,#f0f8ff,#e6f7ff);padding:12px;border-radius:10px;border-left:4px solid #f28a1b;margin-top:10px}
+    #dash-tracking .tracking-header{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    #dash-tracking .timeline{padding:8px 0}
+    #dash-tracking .timeline-item{display:flex;margin-bottom:12px;padding-left:56px;position:relative}
+    #dash-tracking .timeline-marker{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#007c79,#00bfa5)}
+    #dash-tracking .timeline-marker.completed{background:linear-gradient(135deg,#00bfa5,#0dd4c4)}
+    #dash-tracking .timeline-marker.pending{background:linear-gradient(135deg,#bbb,#999)}
+    #dash-tracking .timeline-content h4{color:#007c79;margin:0}
+    #dash-tracking .sample-grid{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    #dash-tracking .sample-card{background:#fff;padding:12px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+    #dash-tracking .sample-card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(2,6,23,0.06);border-color:#00bfa5}
+    #dash-tracking .status-badge{display:inline-block;padding:6px 12px;border-radius:20px;font-weight:700}
+    /* Undo snackbar */
+    .undo-snackbar{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#333,#222);color:#fff;padding:12px 18px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.3);z-index:9999;display:flex;gap:12px;align-items:center;font-size:13px}
+    .undo-snackbar button{background:#00bfa5;color:#000;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:700}
+    .undo-snackbar button:hover{background:#00a8a8}
+    </style>
+    <!-- Embedded tracking styles (namespaced for Sign-In modal) -->
+    <style id="embedded-tracking-styles">
+        /* Reuse main tracking styles but scoped for the modal */
+        #signInModal .hero{display:none}
+        #signInModal .search-form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+        #signInModal .form-group input{padding:10px;border:1px solid #e6e6e6;border-radius:8px}
+        #signInModal .search-btn{padding:10px 18px;background:linear-gradient(135deg,#007c79,#00bfa5);color:#fff;border-radius:8px;border:none}
+        #signInModal .tracking-info{background:linear-gradient(135deg,#f0f8ff,#e6f7ff);padding:12px;border-radius:10px;border-left:4px solid #f28a1b;margin-top:10px}
+        #signInModal .tracking-header{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+        #signInModal .timeline{padding:8px 0}
+        #signInModal .timeline-item{display:flex;margin-bottom:12px;padding-left:56px;position:relative}
+        #signInModal .timeline-marker{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#007c79,#00bfa5)}
+        #signInModal .timeline-marker.completed{background:linear-gradient(135deg,#00bfa5,#0dd4c4)}
+        #signInModal .timeline-marker.pending{background:linear-gradient(135deg,#bbb,#999)}
+        #signInModal .timeline-content h4{color:#007c79;margin:0}
+        #signInModal .sample-grid{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+        #signInModal .sample-card{background:#fff;padding:10px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+        #signInModal .sample-card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(2,6,23,0.06);border-color:#00bfa5}
+        #signInModal .status-badge{display:inline-block;padding:6px 12px;border-radius:20px;font-weight:700}
+    </style>
+    <style>
+    /* Welcome / Dashboard Page */
+    .welcome-page {
+        display: none;
+        padding: 40px 20px;
+        background: linear-gradient(90deg, rgba(0,127,119,0.04), rgba(0,191,165,0.02));
+        border-radius: 10px;
+        margin: 20px auto;
+        max-width: 1100px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    .welcome-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+    .welcome-text h2 {
+        margin: 0 0 6px 0;
+        font-size: 28px;
+        color: #007c79;
+    }
+    .welcome-text p {
+        margin: 0;
+        color: #555;
+    }
+    .welcome-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+    .welcome-actions .btn {
+        padding: 10px 16px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+    }
+    .btn-primary {
+        background: #007c79;
+        color: #fff;
+    }
+    .btn-outline {
+        background: transparent;
+        color: #007c79;
+        border: 2px solid #007c79;
+    }
+    .btn { padding:8px 12px; border-radius:8px; font-weight:700; cursor:pointer; border:none }
+    .btn-danger { background: linear-gradient(90deg,#fff0f0,#ffd6d6); color:#7a0710; border:1px solid rgba(234,88,12,0.08) }
+    .btn-primary { padding:10px 14px; border-radius:10px; box-shadow: 0 8px 20px rgba(2,6,23,0.06) }
+    .btn-outline { padding:8px 12px; border-radius:10px }
+    .welcome-sub {
+        color: #888;
+        font-size: 14px;
+        margin-top: 6px;
+    }
+    @media (max-width: 720px) {
+        .welcome-inner { flex-direction: column; align-items: flex-start; }
+    }
+    </style>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <style>
+    /* Map container style used by dashboard */
+    #map{width:100%;height:420px;border-radius:10px;margin-top:12px;border:1px solid rgba(2,6,23,0.04);box-shadow:0 12px 30px rgba(2,6,23,0.06);overflow:hidden}
+    </style>
+    <style>
+    /* Dashboard styles - high-end banking feel */
+    .dashboard-page {
+        display: none;
+        padding: 36px 20px;
+        max-width: 1200px;
+        margin: 24px auto;
+        font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    .dashboard-inner {
+        display: flex;
+        gap: 24px;
+    }
+    .dashboard-menu {
+        width: 300px;
+        background: linear-gradient(180deg,#ffffff,#f7f9fb);
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(2,6,23,0.12);
+        padding: 18px;
+        border: 1px solid rgba(15,23,42,0.04);
+    }
+    .account-header { display:flex; gap:12px; align-items:center; padding-bottom:12px; border-bottom:1px solid rgba(15,23,42,0.04); margin-bottom:12px }
+    .account-avatar { width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg,#00bfa5,#007c79); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; box-shadow: 0 8px 20px rgba(2,6,23,0.08) }
+    .account-meta { display:flex; flex-direction:column }
+    .account-meta .name { font-weight:700; color:#081124 }
+    .account-meta .email { font-size:13px; color:#4b5563 }
+    .dashboard-menu h3 { display:none; }
+    .dashboard-menu ul { list-style: none; padding: 6px 0 0 0; margin: 0; }
+    .dashboard-menu li { padding: 12px 10px; border-radius:10px; cursor:pointer; color:#0f1724; display:flex; align-items:center; justify-content:space-between; gap:10px }
+    .dashboard-menu li:hover, .dashboard-menu li.active { background: linear-gradient(90deg, rgba(0,191,165,0.06), rgba(0,124,121,0.03)); color:#007c79; font-weight:700 }
+    .menu-label{display:flex;align-items:center;gap:10px}
+    .menu-label .icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.04);color:#007c79}
+
+    .dashboard-content {
+        flex: 1;
+        background: linear-gradient(180deg,#ffffff,#fbfdff);
+        border-radius: 12px;
+        padding: 22px;
+        box-shadow: 0 12px 30px rgba(2,6,23,0.06);
+        border: 1px solid rgba(15,23,42,0.04);
+    }
+
+    .dash-topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px }
+    .account-welcome { display:flex; gap:12px; align-items:center }
+    .balance-card { background: linear-gradient(90deg,#f8fffb,#fff); padding:12px 16px; border-radius:10px; box-shadow: 0 8px 20px rgba(2,6,23,0.04); border-left:4px solid #007c79 }
+
+    .tracking-list { margin: 0; padding: 0; list-style: none; }
+    .tracking-item { 
+        padding: 14px; 
+        display:flex; 
+        justify-content:space-between; 
+        align-items:center; 
+        border-radius:12px;
+        margin-bottom:12px;
+        background: linear-gradient(90deg, #f7fbfa, #ffffff);
+        border:1px solid rgba(2,6,23,0.04);
+        box-shadow: 0 8px 20px rgba(2,6,23,0.03);
+        transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .tracking-item:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(2,6,23,0.08); }
+    .tracking-id { font-family: monospace; font-weight:800; color:#06333a; background: linear-gradient(90deg,#e6fffa,#ecfdf5); padding:6px 10px; border-radius:8px; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.02) }
+    .tracking-meta { color:#475569; font-size:13px; margin-top:4px }
+    .status-badge { padding:6px 10px; border-radius:14px; font-size:12px; font-weight:700; color:#062a19 }
+    .status-badge.green { background: linear-gradient(90deg,#d1fae5,#86efac) }
+    .status-badge.orange { background: linear-gradient(90deg,#fff7ed,#ffd29b) }
+    .status-badge.red { background: linear-gradient(90deg,#ffe4e6,#ffb4c6) }
+
+    .price-updates { margin-top: 8px; }
+    .price-card { padding:12px; border-radius:6px; background: linear-gradient(90deg, #fff, #fbfff9); margin-bottom:10px; border-left:4px solid #f28a1b }
+    .price-card h4 { margin: 0 0 6px 0 }
+
+    @media (max-width:900px) {
+        .dashboard-inner { flex-direction: column }
+        .dashboard-menu { width: 100% }
+    }
+    </style>
+    <style>
+    .pwd-toggle{ position:absolute; right:8px; top:50%; transform:translateY(-50%); background:transparent; border:none; cursor:pointer; font-size:18px; padding:6px 8px; transition:all 0.3s ease; border-radius:4px; opacity:0.7 }
+    .pwd-toggle:hover{ opacity:1; background:rgba(0,191,165,0.1) }
+    .pwd-toggle:focus{ outline:2px solid rgba(0,191,165,0.25); border-radius:4px }
+    .form-group { position:relative }
+    </style>
+    <style>
+    /* Sign-up tracking preview */
+    .tracking-preview{ margin-top:10px; padding:10px; border-radius:8px; background:linear-gradient(90deg, #f7fffb, #ffffff); border:1px solid #e6f3ef; display:flex; justify-content:space-between; align-items:center }
+    .tracking-preview .id { font-family: monospace; font-weight:800; color:#007c79 }
+    .tracking-preview .meta { color:#666; font-size:13px }
+    </style>
+    <style>
+    /* Colorful Sign In Modal */
+    #signInModal .modal-content{
+        background: linear-gradient(135deg,#f0fff9 0%, #e8f7ff 50%, #fff0f6 100%);
+        border: 1px solid rgba(0,0,0,0.06);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+        padding: 22px;
+        border-radius: 12px;
+    }
+    #signInModal h2{
+        color:#00685f;
+        margin-bottom:8px;
+    }
+    #signInModal .submit-btn{ background: linear-gradient(90deg,#00bfa5,#007c79); color:#fff; border:none; padding:10px 14px; border-radius:8px; font-weight:700 }
+    #signInModal .forgot-link{ color:#f28a1b; font-weight:600 }
+    #signInModal .modal-content .error-message{ background:#fff4f2; color:#a83a2a; padding:8px; border-radius:6px; }
+    #signInModal .modal-content .success-message{ background:#f0fff9; color:#00685f; padding:8px; border-radius:6px; }
+    /* Add small accent icon */
+    #signInModal .modal-content:before{
+        content: "🔐";
+        position:absolute;
+        left:calc(50% - 20px);
+        top:-24px;
+        font-size:28px;
+        background:linear-gradient(90deg,#00bfa5,#007c79);
+        color:#fff;
+        width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;box-shadow:0 8px 20px rgba(0,0,0,0.12)
+    }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <div class="logo-icon">✈</div>
+        <span>FMOGLOBAL</span>
+    </div>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="aboutus.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="tracking.html">Tracking</a>
+        <a href="#contact">Contact</a>
+        <a href="admin-login.html" style="color: #f28a1b; font-weight: bold;">⚙️ Admin</a>
+    </div>
+    <div class="auth-buttons">
+        <button class="auth-btn signin-btn" onclick="openSignIn()">🔓 Sign In</button>
+        <button class="auth-btn signup-btn" onclick="openSignUp()">✍️ Sign Up</button>
+    </div>
+</div>
+
+<!-- DASHBOARD (Full page view for signed-in users) -->
+<section id="dashboardPage" class="dashboard-page" aria-hidden="true">
+    <div class="dashboard-inner">
+        <aside class="dashboard-menu">
+            <div class="account-header">
+                <div class="account-avatar" id="dashAvatar">FM</div>
+                <div class="account-meta">
+                    <div class="name" id="dashName">User</div>
+                    <div class="email" id="dashEmail">user@example.com</div>
+                </div>
+            </div>
+            <ul>
+                <li class="active" onclick="switchDashboardTab('overview')"><span class="menu-label"><span class="icon">🏦</span><span>Overview</span></span><span>→</span></li>
+                <li onclick="switchDashboardTab('tracking')"><span class="menu-label"><span class="icon">🧾</span><span>My Tracking IDs</span></span><span>→</span></li>
+                <li onclick="switchDashboardTab('prices')"><span class="menu-label"><span class="icon">📈</span><span>Price Updates</span></span><span>→</span></li>
+                <li onclick="switchDashboardTab('profile')"><span class="menu-label"><span class="icon">👤</span><span>Profile</span></span><span>→</span></li>
+                <li onclick="signOut()"><span class="menu-label"><span class="icon">🚪</span><span>Sign Out</span></span><span>→</span></li>
+            </ul>
+        </aside>
+
+        <div class="dashboard-content">
+            <div id="dash-overview" class="dash-panel">
+                <div class="dash-topbar">
+                    <div class="account-welcome">
+                        <div style="font-size:18px; font-weight:700">Welcome back, <span id="dashName">User</span></div>
+                        <div style="color:#6b7280; font-size:13px">Signed in as <strong id="dashEmail">user@example.com</strong></div>
+                    </div>
+                    <div class="balance-card">
+                        <div style="font-size:12px; color:#6b7280">Account Health</div>
+                        <div style="font-size:20px; font-weight:800; color:#06333a">Good • No Issues</div>
+                    </div>
+                </div>
+
+                <div style="margin-top:8px; display:flex; gap:12px; align-items:center;">
+                    <button class="btn btn-primary" onclick="switchDashboardTab('tracking')">View Tracking</button>
+                    <button class="btn btn-outline" onclick="switchDashboardTab('prices')">Price Updates</button>
+                    <button class="btn" onclick="switchDashboardTab('profile')" style="background:#fff;border:1px solid rgba(2,6,23,0.04);padding:8px 12px;border-radius:8px;">Manage Profile</button>
+                </div>
+                <div style="margin-top:18px; color:#475569">Use the left menu to navigate between sections. The map shows demo locations for tracking IDs.</div>
+            </div>
+
+            <div id="dash-tracking" class="dash-panel" style="display:none;">
+                <h3>Track a Shipment</h3>
+                <p style="color:#666;">Enter a tracking number to view detailed shipment history and map location.</p>
+
+                <div class="error-message" id="dashErrorMessage" style="display:none; margin-top:8px;"></div>
+
+                <div class="search-form" style="margin-top:10px; display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end;">
+                    <div class="form-group">
+                        <label for="dashTrackingNumber">Tracking Number:</label>
+                        <input type="text" id="dashTrackingNumber" placeholder="e.g., FMO-2024-123456" />
+                    </div>
+                    <div class="form-group">
+                        <label for="dashReference">Reference (Optional):</label>
+                        <input type="text" id="dashReference" placeholder="PO or Invoice" />
+                    </div>
+                    <button class="search-btn" onclick="dash_searchTracking()">Search</button>
+                </div>
+
+                <div id="dashTrackingInfo" class="tracking-info" style="display:none; margin-top:12px;">
+                    <div id="dashStatusBadge" class="status-badge"></div>
+                    <div class="tracking-header" style="margin-top:12px;">
+                        <div class="tracking-item">
+                            <h3>Tracking Number</h3>
+                            <p id="dashTrackingNum">—</p>
+                        </div>
+                        <div class="tracking-item">
+                            <h3>Origin → Destination</h3>
+                            <p id="dashRoute">—</p>
+                        </div>
+                        <div class="tracking-item">
+                            <h3>Shipment Type</h3>
+                            <p id="dashShipmentType">—</p>
+                        </div>
+                        <div class="tracking-item">
+                            <h3>Estimated Delivery</h3>
+                            <p id="dashEstimatedDate">—</p>
+                        </div>
+                    </div>
+
+                    <h4 style="color:#007c79; margin-top:12px;">Shipment History</h4>
+                    <div class="timeline" id="dashTimeline"></div>
+                </div>
+
+                <h4 style="margin-top:14px;">Try Sample Tracking</h4>
+                <div class="sample-grid" style="margin-top:8px; display:flex; gap:10px; flex-wrap:wrap;">
+                    <div class="sample-card" onclick="dash_loadSampleTracking('FMO-2024-001234')">
+                        <h4>🚚 Ground Logistics</h4>
+                        <p>Los Angeles to Dallas</p>
+                        <p>Status: In Transit</p>
+                        <div class="tracking-id">FMO-2024-001234</div>
+                    </div>
+                    <div class="sample-card" onclick="dash_loadSampleTracking('FMO-2024-005678')">
+                        <h4>✈️ Air Freight</h4>
+                        <p>New York to London</p>
+                        <p>Status: In Transit</p>
+                        <div class="tracking-id">FMO-2024-005678</div>
+                    </div>
+                    <div class="sample-card" onclick="dash_loadSampleTracking('FMO-2024-009999')">
+                        <h4>🚢 Ocean Freight</h4>
+                        <p>Singapore to Rotterdam</p>
+                        <p>Status: Delivered</p>
+                        <div class="tracking-id">FMO-2024-009999</div>
+                    </div>
+                </div>
+
+                <!-- Map (embedded) -->
+                <div id="map" aria-label="Tracking map" role="region" style="margin-top:16px;"></div>
+            </div>
+
+            <div id="dash-prices" class="dash-panel" style="display:none;">
+                <h3>Price Updates</h3>
+                <p style="color:#666;">Latest price adjustments and rates affecting shipments.</p>
+                <div id="priceUpdates" class="price-updates"></div>
+            </div>
+
+            <div id="dash-profile" class="dash-panel" style="display:none;">
+                <h3>Profile</h3>
+                <p id="profileInfo" style="color:#666;"></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HERO SECTION -->
+<!-- WELCOME / DASHBOARD PREVIEW (Shown after sign-in/sign-up) -->
+<section id="welcomePage" class="welcome-page" aria-hidden="true">
+    <div class="welcome-inner">
+        <div class="welcome-text">
+            <h2>Welcome, <span id="welcomeName">Guest</span> 👋</h2>
+            <div class="welcome-sub">Signed in as <strong id="welcomeEmail">guest@example.com</strong></div>
+        </div>
+
+        <div class="welcome-actions">
+            <button class="btn btn-primary" onclick="gotoDashboard()">Go to Dashboard</button>
+            <button class="btn btn-outline" onclick="signOut()">Sign Out</button>
+        </div>
+    </div>
+</section>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>🌍 Fast, Reliable & Secure Logistics 🌍</h1>
+        <p>Global shipping with speed, tracking, and safety at every step.</p>
+        <div class="hero-buttons">
+            <button class="cta-btn">✈️ Start Shipping</button>
+            <button class="cta-btn-outline">📋 Get a Quote</button>
+        </div>
+    </div>
+    
+    <!-- Multiple Floating Images -->
+    <!-- Plane 1 - Left to Right Top -->
+    <img src="https://images.unsplash.com/photo-1552183052-f8b9fbb778fa?w=200&h=200&fit=crop" class="plane" alt="Cargo Plane" style="filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2)); border-radius: 10px;">
+    
+    <!-- Plane 2 - Right to Left Middle -->
+    <img src="https://images.unsplash.com/photo-1569163139394-de4798aa62b1?w=200&h=200&fit=crop" class="plane2" alt="Commercial Plane" style="filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2)); border-radius: 10px;">
+    
+    <!-- Plane 3 - Left to Right Bottom -->
+    <img src="https://images.unsplash.com/photo-1509570341913-ca5e0b96c779?w=150&h=150&fit=crop" class="plane3" alt="Small Aircraft" style="filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2)); border-radius: 10px;">
+    
+    <!-- Helicopter - Hovering -->
+    <img src="https://images.unsplash.com/photo-1582927361822-fd7eed70ff04?w=180&h=180&fit=crop" class="helicopter" alt="Helicopter" style="filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2)); border-radius: 10px;">
+    
+    <!-- Ship -->
+    <img src="https://images.unsplash.com/photo-1589980353490-d6f58c1cb888?w=200&h=150&fit=crop" class="ship" alt="Cargo Ship" style="filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2)); border-radius: 10px;">
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features" id="about">
+    <div class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <h3>Lightning Fast</h3>
+        <p>We deliver your cargo quickly and efficiently with optimized logistics routes and real-time tracking.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Secure & Safe</h3>
+        <p>Your shipments are protected with advanced security measures and full insurance coverage.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>Global Reach</h3>
+        <p>Connect with over 180 countries with our extensive international shipping network.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Real-Time Tracking</h3>
+        <p>Monitor your shipments 24/7 with our advanced tracking system and live updates.</p>
+    </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services" id="services">
+    <h2>Our Services</h2>
+    <div class="services-grid">
+        <div class="service-item">
+            <h4>✈️ Air Freight</h4>
+            <p>Fast international shipping for time-sensitive cargo. Express delivery within 24-48 hours to major destinations worldwide.</p>
+        </div>
+        <div class="service-item">
+            <h4>🚢 Ocean Freight</h4>
+            <p>Cost-effective shipping for large shipments. FCL and LCL services available for flexible logistics solutions.</p>
+        </div>
+        <div class="service-item">
+            <h4>🚚 Ground Logistics</h4>
+            <p>Local and regional delivery services with comprehensive coverage. Door-to-door delivery with professional handling.</p>
+        </div>
+        <div class="service-item">
+            <h4>📦 Customs Clearance</h4>
+            <p>Expert customs documentation and clearance services. Simplified international trade with experienced specialists.</p>
+        </div>
+        <div class="service-item">
+            <h4>🏭 Warehousing</h4>
+            <p>Secure storage facilities with inventory management. Climate-controlled warehouses for sensitive goods.</p>
+        </div>
+        <div class="service-item">
+            <h4>💼 Consulting</h4>
+            <p>Professional logistics consulting and supply chain optimization. Strategic planning for your business needs.</p>
+        </div>
+    </div>
+</section>
+
+<!-- STATS SECTION -->
+<section class="stats">
+    <div class="stat-box">
+        <div class="stat-number">50K+</div>
+        <div class="stat-label">Shipments Delivered</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-number">180</div>
+        <div class="stat-label">Countries Served</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-number">99.8%</div>
+        <div class="stat-label">On-Time Delivery</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Customer Support</div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-us" id="contact">
+    <h2>Why Choose FMOGLOBAL?</h2>
+    <div class="why-us-content">
+        <div class="why-us-text">
+            <ul>
+                <li>Industry-leading 99.8% on-time delivery rate</li>
+                <li>Competitive pricing with transparent billing</li>
+                <li>Dedicated account managers for personalized service</li>
+                <li>Advanced technology and real-time tracking systems</li>
+                <li>Full insurance coverage on all shipments</li>
+                <li>Eco-friendly logistics solutions available</li>
+                <li>Quick response times and 24/7 customer support</li>
+                <li>Certified and compliant with international standards</li>
+            </ul>
+        </div>
+        <div class="why-us-image">
+            <img src="" alt="Global Logistics Network">
+        </div>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+    <h2>Ready to Ship with FMOGLOBAL?</h2>
+    <p>Get started today and experience world-class logistics services</p>
+    <button>📞 Contact Our Team</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>About FMOGLOBAL</h4>
+            <ul>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Our Services</a></li>
+                <li><a href="#tracking">Tracking</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Services</h4>
+            <ul>
+                <li><a href="#services">Air Freight</a></li>
+                <li><a href="#services">Ocean Freight</a></li>
+                <li><a href="#services">Ground Logistics</a></li>
+                <li><a href="#services">Warehousing</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#tracking">Track Shipment</a></li>
+                <li><a href="#contact">FAQs</a></li>
+                <li><a href="#contact">Support Center</a></li>
+                <li><a href="#contact">Schedule Pickup</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Contact Info</h4>
+            <ul>
+                <li>📧 info@fmoglobal.com</li>
+                <li>📞 +1 (555) 123-4567</li>
+                <li>📍 123 Logistics Ave, Trade City</li>
+                <li>🕐 24/7 Customer Service</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 FMOGLOBAL. All rights reserved. | Privacy Policy | Terms of Service</p>
+    </div>
+</footer>
+
+<!-- TIMEZONE CLOCK WIDGET -->
+<div class="timezone-clock" id="timezoneClock">
+    <h3>
+        🌍 Global Time
+        <button class="toggle-clock-btn" onclick="toggleTimezoneClock()">−</button>
+    </h3>
+    <div class="timezone-item">
+        <span class="timezone-name">🗽 New York (EST)</span>
+        <span class="timezone-time" id="time-est">12:00:00</span>
+        <span class="timezone-offset">UTC-5</span>
+    </div>
+    <div class="timezone-item">
+        <span class="timezone-name">🇬🇧 London (GMT)</span>
+        <span class="timezone-time" id="time-gmt">12:00:00</span>
+        <span class="timezone-offset">UTC+0</span>
+    </div>
+    <div class="timezone-item">
+        <span class="timezone-name">🇳🇬 Nigeria (WAT)</span>
+        <span class="timezone-time" id="time-wat">12:00:00</span>
+        <span class="timezone-offset">UTC+1</span>
+    </div>
+    <div class="timezone-item">
+        <span class="timezone-name">🇦🇪 Dubai (GST)</span>
+        <span class="timezone-time" id="time-gst">12:00:00</span>
+        <span class="timezone-offset">UTC+4</span>
+    </div>
+    <div class="timezone-item">
+        <span class="timezone-name">🇸🇬 Singapore (SGT)</span>
+        <span class="timezone-time" id="time-sgt">12:00:00</span>
+        <span class="timezone-offset">UTC+8</span>
+    </div>
+    <div class="timezone-item">
+        <span class="timezone-name">🇯🇵 Tokyo (JST)</span>
+        <span class="timezone-time" id="time-jst">12:00:00</span>
+        <span class="timezone-offset">UTC+9</span>
+    </div>
+    <div class="timezone-item">
+        <span class="timezone-name">🇦🇺 Sydney (AEDT)</span>
+        <span class="timezone-time" id="time-aedt">12:00:00</span>
+        <span class="timezone-offset">UTC+11</span>
+    </div>
+</div>
+
+<!-- SIGN IN MODAL -->
+<div id="signInModal" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeSignIn()">&times;</button>
+        <h2>Sign In</h2>
+        
+        <div class="error-message" id="signInError"></div>
+        <div class="success-message" id="signInSuccess"></div>
+
+        <form onsubmit="handleSignIn(event)">
+            <div class="form-group">
+                <label for="signInEmail">Email Address</label>
+                <input type="email" id="signInEmail" name="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="signInPassword">Password</label>
+                <div style="position:relative;">
+                    <input type="password" id="signInPassword" name="password" placeholder="Enter your password" required style="padding-right:36px;">
+                    <button type="button" class="pwd-toggle" aria-label="Show password" onclick="togglePassword('signInPassword', this)">👁️</button>
+                </div>
+            </div>
+
+            <div class="remember-forgot">
+                <label>
+                    <input type="checkbox" name="remember"> Remember me
+                </label>
+                <a class="forgot-link" onclick="openResetPassword()">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="submit-btn">🔓 Sign In</button>
+        </form>
+
+        <div class="toggle-form">
+            Don't have an account? <a onclick="switchToSignUp()">Sign Up here</a>
+        </div>
+    </div>
+</div>
+
+<!-- SIGN UP MODAL -->
+<div id="signUpModal" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeSignUp()">&times;</button>
+        <h2>Create Account</h2>
+        
+        <div class="error-message" id="signUpError"></div>
+        <div class="success-message" id="signUpSuccess"></div>
+
+        <form onsubmit="handleSignUp(event)">
+            <div class="form-group">
+                <label for="signUpName">Full Name</label>
+                <input type="text" id="signUpName" name="name" placeholder="John Doe" required>
+            </div>
+
+            <div class="form-group">
+                <label for="signUpEmail">Email Address</label>
+                <input type="email" id="signUpEmail" name="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="signUpPhone">Phone Number (Optional)</label>
+                <input type="tel" id="signUpPhone" name="phone" placeholder="+1 (555) 123-4567">
+            </div>
+
+            <div class="form-group">
+                <label for="signUpCompany">Company Name</label>
+                <input type="text" id="signUpCompany" name="company" placeholder="Your Company" required>
+            </div>
+
+            <div class="form-group">
+                <label for="signUpTracking">Tracking ID (Optional)</label>
+                <input type="text" id="signUpTracking" name="trackingId" placeholder="Enter tracking ID if you have one">
+                <small style="color:#666; display:block; margin-top:6px;">Provide a shipment tracking ID to link your account to an existing shipment.</small>
+                <div id="signUpTrackingPreview" class="tracking-preview" style="display:none;">
+                    <div class="id" id="previewId">TRK123456</div>
+                    <div class="meta" id="previewMeta">Status: <em>Pending</em></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="signUpPassword">Password</label>
+                <div style="position:relative;">
+                    <input type="password" id="signUpPassword" name="password" placeholder="Create a password (min 6 characters)" minlength="6" required style="padding-right:36px;">
+                    <button type="button" class="pwd-toggle" aria-label="Show password" onclick="togglePassword('signUpPassword', this)">👁️</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="signUpConfirm">Confirm Password</label>
+                <div style="position:relative;">
+                    <input type="password" id="signUpConfirm" name="confirm" placeholder="Confirm your password" minlength="6" required style="padding-right:36px;">
+                    <button type="button" class="pwd-toggle" aria-label="Show confirm password" onclick="togglePassword('signUpConfirm', this)">👁️</button>
+                </div>
+            </div>
+
+            <div class="remember-forgot">
+                <label>
+                    <input type="checkbox" id="signUpRemember" name="remember"> Remember me on this device
+                </label>
+            </div>
+
+            <div class="remember-forgot">
+                <label>
+                    <input type="checkbox" name="terms" required> I agree to the <a class="forgot-link" style="display: inline;">Terms & Conditions</a>
+                </label>
+            </div>
+
+            <button type="submit" class="submit-btn">✍️ Create Account</button>
+        </form>
+
+        <div class="toggle-form">
+            Already have an account? <a onclick="switchToSignIn()">Sign In here</a>
+        </div>
+    </div>
+</div>
+
+<!-- RESET PASSWORD MODAL -->
+<div id="resetPasswordModal" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeResetPassword()">&times;</button>
+        <h2>Reset Password</h2>
+        
+        <div class="error-message" id="resetError"></div>
+        <div class="success-message" id="resetSuccess"></div>
+
+        <p style="color: #666; margin-bottom: 20px; font-size: 14px;">Enter your email address and we'll send you instructions to reset your password.</p>
+
+        <form onsubmit="handlePasswordReset(event)">
+            <div class="form-group">
+                <label for="resetEmail">Email Address</label>
+                <input type="email" id="resetEmail" name="email" placeholder="your@email.com" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Send Reset Link</button>
+        </form>
+
+        <div class="toggle-form">
+            <a onclick="switchToSignIn()">Back to Sign In</a>
+        </div>
+    </div>
+</div>
+
+<!-- OTP VERIFICATION MODAL -->
+<div id="otpModal" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeOTPModal()">&times;</button>
+        <h2>📧 Verify Your Email</h2>
+        
+        <div class="error-message" id="otpError"></div>
+        <div class="success-message" id="otpSuccess"></div>
+
+        <p style="color: #666; margin-bottom: 20px; font-size: 14px;">
+            We've sent a 6-digit code to <strong id="otpEmail"></strong>
+        </p>
+
+        <form onsubmit="handleOTPVerification(event)">
+            <div class="form-group">
+                <label for="otpInput">Enter OTP Code</label>
+                <input type="text" id="otpInput" name="otp" placeholder="000000" maxlength="6" inputmode="numeric" required>
+            </div>
+
+            <p style="color: #007c79; font-weight: 600; margin-bottom: 15px;" id="otpTimer">Code expires in: 5:00</p>
+
+            <button type="submit" class="submit-btn">✓ Verify Code</button>
+        </form>
+
+        <div class="toggle-form" style="margin-top: 15px;">
+            <a onclick="resendOTP()" id="resendBtn">Resend OTP</a>
+            <span id="resendTimer" style="display: none; color: #999; font-size: 12px;"></span>
+        </div>
+
+        <div class="toggle-form">
+            <a onclick="closeOTPModal(); switchToSignUp()">← Back to Sign Up</a>
+        </div>
+    </div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+    // Sign In Modal Functions
+    function openSignIn() {
+        document.getElementById('signInModal').classList.add('show');
+        clearSignInForm();
+        // Prefill from remembered sign-in if available
+        try {
+            const saved = localStorage.getItem('rememberedSignIn');
+            if (saved) {
+                const obj = JSON.parse(saved);
+                if (obj.email) document.getElementById('signInEmail').value = obj.email;
+                const cb = document.querySelector('#signInModal input[name="remember"]');
+                if (cb) cb.checked = true;
+            }
+        } catch(e) { /* ignore */ }
+        // Prefill last tracking number if available
+        try {
+            const lastTracking = localStorage.getItem('lastTrackedNumber');
+            if (lastTracking) document.getElementById('signInTrackingNumber').value = lastTracking;
+        } catch(e) { /* ignore */ }
+    }
+
+    function closeSignIn() {
+        document.getElementById('signInModal').classList.remove('show');
+        clearSignInForm();
+    }
+
+    function clearSignInForm() {
+        document.getElementById('signInEmail').value = '';
+        document.getElementById('signInPassword').value = '';
+        document.getElementById('signInError').classList.remove('show');
+        document.getElementById('signInSuccess').classList.remove('show');
+    }
+
+    // Sign Up Modal Functions
+    function openSignUp() {
+        document.getElementById('signUpModal').classList.add('show');
+        clearSignUpForm();
+        // Prefill sign up if user previously chose to remember
+        try {
+            const saved = localStorage.getItem('rememberedSignUp');
+            if (saved) {
+                const obj = JSON.parse(saved);
+                if (obj.name) document.getElementById('signUpName').value = obj.name;
+                if (obj.email) document.getElementById('signUpEmail').value = obj.email;
+                if (obj.company) document.getElementById('signUpCompany').value = obj.company;
+                const cb = document.getElementById('signUpRemember'); if (cb) cb.checked = true;
+            }
+        } catch(e) { /* ignore */ }
+    }
+
+    function closeSignUp() {
+        document.getElementById('signUpModal').classList.remove('show');
+        clearSignUpForm();
+    }
+
+    function clearSignUpForm() {
+        document.getElementById('signUpName').value = '';
+        document.getElementById('signUpEmail').value = '';
+        document.getElementById('signUpPhone').value = '';
+        document.getElementById('signUpCompany').value = '';
+        document.getElementById('signUpPassword').value = '';
+        document.getElementById('signUpConfirm').value = '';
+        document.getElementById('signUpError').classList.remove('show');
+        document.getElementById('signUpSuccess').classList.remove('show');
+    }
+
+    // Reset Password Modal Functions
+    function openResetPassword() {
+        closeSignIn();
+        document.getElementById('resetPasswordModal').classList.add('show');
+    }
+
+    function closeResetPassword() {
+        document.getElementById('resetPasswordModal').classList.remove('show');
+        document.getElementById('resetEmail').value = '';
+        document.getElementById('resetError').classList.remove('show');
+        document.getElementById('resetSuccess').classList.remove('show');
+    }
+
+    // Switch Between Forms
+    function switchToSignUp() {
+        closeSignIn();
+        openSignUp();
+    }
+
+    function switchToSignIn() {
+        closeSignUp();
+        closeResetPassword();
+        openSignIn();
+    }
+
+    // Form Handlers
+    function handleSignIn(event) {
+        event.preventDefault();
+
+        const email = document.getElementById('signInEmail').value;
+        const password = document.getElementById('signInPassword').value;
+        const errorDiv = document.getElementById('signInError');
+        const successDiv = document.getElementById('signInSuccess');
+
+        // Reset messages
+        errorDiv.classList.remove('show');
+        successDiv.classList.remove('show');
+
+        // Basic validation
+        if (!email || !password) {
+            showError(errorDiv, 'Please fill in all fields');
+            return;
+        }
+
+        // Simulate API call (replace with real backend)
+        if (email && password.length >= 6) {
+            successDiv.textContent = '✓ Sign in successful! Redirecting...';
+            successDiv.classList.add('show');
+            
+            // Simulate redirect after 1.5 seconds
+            setTimeout(() => {
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('isLoggedIn', 'true');
+                const storedName = localStorage.getItem('userName') || email.split('@')[0];
+                localStorage.setItem('userName', storedName);
+                // Persist email if "Remember me" is checked
+                try {
+                    const rememberCheckbox = document.querySelector('#signInModal input[name="remember"]');
+                    if (rememberCheckbox && rememberCheckbox.checked) {
+                        localStorage.setItem('rememberedSignIn', JSON.stringify({ email }));
+                    } else {
+                        localStorage.removeItem('rememberedSignIn');
+                    }
+                } catch(e) { /* ignore */ }
+                showDashboard();
+                closeSignIn();
+            }, 1500);
+        } else {
+            showError(errorDiv, 'Invalid email or password');
+        }
+    }
+
+    function handleSignUp(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('signUpName').value;
+        const email = document.getElementById('signUpEmail').value;
+        const company = document.getElementById('signUpCompany').value;
+        const password = document.getElementById('signUpPassword').value;
+        const confirm = document.getElementById('signUpConfirm').value;
+        const errorDiv = document.getElementById('signUpError');
+        const successDiv = document.getElementById('signUpSuccess');
+
+        // Reset messages
+        errorDiv.classList.remove('show');
+        successDiv.classList.remove('show');
+
+        // Validation
+        if (!name || !email || !company || !password || !confirm) {
+            showError(errorDiv, 'Please fill in all required fields');
+            return;
+        }
+
+        if (password !== confirm) {
+            showError(errorDiv, 'Passwords do not match');
+            return;
+        }
+
+        if (password.length < 6) {
+            showError(errorDiv, 'Password must be at least 6 characters');
+            return;
+        }
+
+        if (!email.includes('@')) {
+            showError(errorDiv, 'Please enter a valid email address');
+            return;
+        }
+
+        // Store signup data temporarily (include optional trackingId)
+        const trackingId = document.getElementById('signUpTracking')?.value || '';
+        sessionStorage.setItem('pendingUser', JSON.stringify({
+            name, email, company, password, trackingId
+        }));
+
+        // If user chose to remember on this device, persist basic signup fields
+        try {
+            const remember = document.getElementById('signUpRemember')?.checked;
+            if (remember) {
+                localStorage.setItem('rememberedSignUp', JSON.stringify({ name, email, company }));
+            } else {
+                localStorage.removeItem('rememberedSignUp');
+            }
+        } catch(e) { /* ignore */ }
+
+        // Show OTP modal
+        successDiv.textContent = '✓ Creating account... Sending OTP to your email';
+        successDiv.classList.add('show');
+
+        // Simulate sending OTP (in production, call backend API)
+        setTimeout(() => {
+            sendOTPEmail(email);
+        }, 1000);
+    }
+
+    function sendOTPEmail(email) {
+        // Simulate API call to send OTP
+        // Use backend API to send OTP (local server assumed at http://localhost:3000)
+        fetch('http://localhost:3000/api/auth/send-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, purpose: 'signup' })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById('otpEmail').textContent = email;
+                closeSignUp();
+                openOTPModal();
+                startOTPTimer(data.expiresIn || 300);
+            } else {
+                // Fallback to demo behavior if backend fails
+                console.warn('Send OTP failed, falling back to demo:', data.message);
+                document.getElementById('otpEmail').textContent = email;
+                closeSignUp();
+                openOTPModal();
+                startOTPTimer(300);
+            }
+        })
+        .catch(err => {
+            console.error('Error sending OTP:', err);
+            // Fallback: open OTP modal in demo mode
+            document.getElementById('otpEmail').textContent = email;
+            closeSignUp();
+            openOTPModal();
+            startOTPTimer(300);
+        });
+    }
+
+    function handleOTPVerification(event) {
+        event.preventDefault();
+
+        const otpInput = document.getElementById('otpInput').value;
+        const email = document.getElementById('otpEmail').textContent;
+        const errorDiv = document.getElementById('otpError');
+        const successDiv = document.getElementById('otpSuccess');
+
+        // Reset messages
+        errorDiv.classList.remove('show');
+        successDiv.classList.remove('show');
+
+        if (!otpInput || otpInput.length !== 6) {
+            showError(errorDiv, 'Please enter a valid 6-digit OTP');
+            return;
+        }
+
+        // In production, verify OTP on backend
+        // For demo, any 6-digit code works (replace with actual verification)
+        if (!/^\d{6}$/.test(otpInput)) {
+            showError(errorDiv, 'OTP must be 6 digits');
+            return;
+        }
+
+        // Simulate API call
+        /*
+        fetch('/api/auth/verify-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, otp: otpInput })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                completeSignUp();
+            } else {
+                showError(errorDiv, data.message);
+            }
+        })
+        .catch(err => showError(errorDiv, 'Verification failed'));
+        */
+
+        // Verify OTP with backend
+        fetch('http://localhost:3000/api/auth/verify-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, otp: otpInput })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                // data.token expected from server
+                completeSignUp(data.token);
+            } else {
+                showError(errorDiv, data.message || 'Verification failed');
+            }
+        })
+        .catch(err => {
+            console.error('Verify OTP error:', err);
+            // Fallback to demo behavior
+            completeSignUp();
+        });
+    }
+
+    function completeSignUp(token) {
+        const successDiv = document.getElementById('otpSuccess');
+        successDiv.textContent = '✓ Email verified! Creating your account...';
+        successDiv.classList.add('show');
+
+        setTimeout(() => {
+            const userData = JSON.parse(sessionStorage.getItem('pendingUser')) || {};
+            const trackingId = userData.trackingId || userData.tracking || document.getElementById('signUpTracking')?.value || '';
+
+            // If token is provided, call backend to complete registration
+            if (token) {
+                fetch('http://localhost:3000/api/auth/complete-registration', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: userData.email,
+                        token,
+                        name: userData.name,
+                        company: userData.company,
+                        password: userData.password,
+                        trackingId
+                    })
+                })
+                .then(res => res.json())
+                .then(data => {
+                        if (data.success) {
+                                localStorage.setItem('userName', userData.name);
+                                localStorage.setItem('userEmail', userData.email);
+                                localStorage.setItem('userCompany', userData.company || '');
+                                localStorage.setItem('isLoggedIn', 'true');
+                                localStorage.setItem('emailVerified', 'true');
+                                if (trackingId) {
+                                    addTrackingIdToStore(trackingId);
+                                }
+                                sessionStorage.removeItem('pendingUser');
+                                closeOTPModal();
+                                // Show embedded dashboard
+                                showDashboard();
+                            } else {
+                        showError(document.getElementById('otpError'), data.message || 'Registration failed');
+                    }
+                })
+                .catch(err => {
+                    console.error('Complete registration error:', err);
+                    // Fallback: store locally
+                    localStorage.setItem('userName', userData.name);
+                    localStorage.setItem('userEmail', userData.email);
+                    localStorage.setItem('userCompany', userData.company || '');
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('emailVerified', 'true');
+                    if (trackingId) addTrackingIdToStore(trackingId);
+                    sessionStorage.removeItem('pendingUser');
+                        closeOTPModal();
+                        // Show embedded dashboard in fallback too
+                        showDashboard();
+                });
+            } else {
+                // Demo/local fallback: just store locally
+                localStorage.setItem('userName', userData.name || 'User');
+                localStorage.setItem('userEmail', userData.email || '');
+                localStorage.setItem('userCompany', userData.company || '');
+                if (trackingId) addTrackingIdToStore(trackingId);
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('emailVerified', 'true');
+                sessionStorage.removeItem('pendingUser');
+                closeOTPModal();
+                showDashboard();
+            }
+        }, 800);
+    }
+
+    function openOTPModal() {
+        document.getElementById('otpModal').classList.add('show');
+        document.getElementById('otpInput').value = '';
+        document.getElementById('otpInput').focus();
+    }
+
+    function closeOTPModal() {
+        document.getElementById('otpModal').classList.remove('show');
+        document.getElementById('otpInput').value = '';
+        document.getElementById('otpError').classList.remove('show');
+        document.getElementById('otpSuccess').classList.remove('show');
+        stopOTPTimer();
+    }
+
+    function startOTPTimer(seconds = 300) {
+        let remaining = seconds;
+        const timerEl = document.getElementById('otpTimer');
+        const resendBtn = document.getElementById('resendBtn');
+        const resendTimer = document.getElementById('resendTimer');
+
+        // Disable resend initially
+        resendBtn.style.pointerEvents = 'none';
+        resendBtn.style.opacity = '0.5';
+
+        const interval = setInterval(() => {
+            const mins = Math.floor(remaining / 60);
+            const secs = remaining % 60;
+            timerEl.textContent = `Code expires in: ${mins}:${String(secs).padStart(2, '0')}`;
+
+            if (remaining <= 0) {
+                clearInterval(interval);
+                timerEl.textContent = 'Code expired. Request a new one.';
+                resendBtn.style.pointerEvents = 'auto';
+                resendBtn.style.opacity = '1';
+            }
+            remaining--;
+        }, 1000);
+
+        window.otpTimerInterval = interval;
+    }
+
+    function stopOTPTimer() {
+        if (window.otpTimerInterval) {
+            clearInterval(window.otpTimerInterval);
+        }
+    }
+
+    function resendOTP() {
+        const email = document.getElementById('otpEmail').textContent;
+        const resendBtn = document.getElementById('resendBtn');
+        const resendTimer = document.getElementById('resendTimer');
+
+        // Disable resend for 30 seconds
+        resendBtn.style.pointerEvents = 'none';
+        resendBtn.style.opacity = '0.5';
+        resendTimer.style.display = 'inline';
+
+        let countdown = 30;
+        const interval = setInterval(() => {
+            resendTimer.textContent = ` (Resend in ${countdown}s)`;
+            countdown--;
+
+            if (countdown < 0) {
+                clearInterval(interval);
+                resendBtn.style.pointerEvents = 'auto';
+                resendBtn.style.opacity = '1';
+                resendTimer.style.display = 'none';
+                resendTimer.textContent = '';
+            }
+        }, 1000);
+
+        // Call backend to resend OTP and restart timer
+        fetch('http://localhost:3000/api/auth/resend-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                startOTPTimer(data.expiresIn || 300);
+                alert('OTP resent to ' + email);
+            } else {
+                console.warn('Resend OTP failed:', data.message);
+                // Fallback
+                startOTPTimer(300);
+                alert('OTP resent to ' + email);
+            }
+        })
+        .catch(err => {
+            console.error('Resend OTP error:', err);
+            // Fallback behavior
+            startOTPTimer(300);
+            alert('OTP resent to ' + email);
+        });
+    }
+
+    function handlePasswordReset(event) {
+        event.preventDefault();
+
+        const email = document.getElementById('resetEmail').value;
+        const errorDiv = document.getElementById('resetError');
+        const successDiv = document.getElementById('resetSuccess');
+
+        // Reset messages
+        errorDiv.classList.remove('show');
+        successDiv.classList.remove('show');
+
+        if (!email) {
+            showError(errorDiv, 'Please enter your email address');
+            return;
+        }
+
+        // Simulate sending reset email
+        successDiv.textContent = '✓ Password reset link sent to ' + email + '. Check your inbox!';
+        successDiv.classList.add('show');
+
+        setTimeout(() => {
+            closeResetPassword();
+        }, 2000);
+    }
+
+    function showError(element, message) {
+        element.textContent = '✗ ' + message;
+        element.classList.add('show');
+    }
+
+    // Close modals when clicking outside
+    window.onclick = function(event) {
+        const signInModal = document.getElementById('signInModal');
+        const signUpModal = document.getElementById('signUpModal');
+        const resetModal = document.getElementById('resetPasswordModal');
+
+        if (event.target == signInModal) {
+            closeSignIn();
+        }
+        if (event.target == signUpModal) {
+            closeSignUp();
+        }
+        if (event.target == resetModal) {
+            closeResetPassword();
+        }
+    };
+
+    // Check if user is logged in on page load
+    window.addEventListener('load', function() {
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            const userEmail = localStorage.getItem('userEmail');
+            console.log('User logged in as:', userEmail);
+        }
+        // Start timezone clock
+        updateTimezoneClock();
+        setInterval(updateTimezoneClock, 1000);
+    });
+
+    // Welcome page functions
+    function showWelcomePage() {
+        const welcomeEl = document.getElementById('welcomePage');
+        if (!welcomeEl) return;
+        const name = localStorage.getItem('userName') || (localStorage.getItem('userEmail') || 'Guest');
+        const email = localStorage.getItem('userEmail') || '';
+        document.getElementById('welcomeName').textContent = name;
+        document.getElementById('welcomeEmail').textContent = email;
+        welcomeEl.style.display = 'block';
+        welcomeEl.setAttribute('aria-hidden','false');
+        // Hide auth buttons to reduce confusion
+        const authBtns = document.querySelector('.auth-buttons');
+        if (authBtns) authBtns.style.display = 'none';
+        // Optionally scroll to the welcome area
+        setTimeout(() => welcomeEl.scrollIntoView({behavior: 'smooth'}), 150);
+    }
+
+    function hideWelcomePage() {
+        const welcomeEl = document.getElementById('welcomePage');
+        if (!welcomeEl) return;
+        welcomeEl.style.display = 'none';
+        welcomeEl.setAttribute('aria-hidden','true');
+        const authBtns = document.querySelector('.auth-buttons');
+        if (authBtns) authBtns.style.display = '';
+    }
+
+    function signOut() {
+        // Ask for confirmation before signing out
+        const confirmOut = confirm('Are you sure you want to sign out?');
+        if (!confirmOut) return;
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('userEmail');
+        localStorage.removeItem('userCompany');
+        localStorage.removeItem('emailVerified');
+        hideWelcomePage();
+        hideDashboard();
+        alert('You have been signed out.');
+    }
+
+    function gotoDashboard() {
+        showDashboard();
+    }
+
+    /* Dashboard functions */
+    function showDashboard() {
+        const dash = document.getElementById('dashboardPage');
+        if (!dash) return;
+        // populate
+        const name = localStorage.getItem('userName') || (localStorage.getItem('userEmail') || 'User');
+        const email = localStorage.getItem('userEmail') || '';
+        document.getElementById('dashName').textContent = name;
+        document.getElementById('dashEmail').textContent = email;
+        // set avatar initials
+        try{
+            const avatar = document.getElementById('dashAvatar');
+            if (avatar) {
+                const parts = (name||'').trim().split(' ');
+                const initials = (parts[0] ? parts[0][0] : 'U') + (parts[1] ? parts[1][0] : '');
+                avatar.textContent = initials.toUpperCase();
+            }
+        }catch(e){}
+
+        dash.style.display = 'block';
+        dash.setAttribute('aria-hidden','false');
+
+        // hide welcome if visible
+        const welcomeEl = document.getElementById('welcomePage');
+        if (welcomeEl) { welcomeEl.style.display = 'none'; }
+
+        // hide main page sections
+        const hideSelectors = ['.hero', '.features', '.services', '.stats', '.why-us', '.cta-section', 'footer', '#timezoneClock'];
+        hideSelectors.forEach(sel => {
+            const el = document.querySelector(sel);
+            if (el) el.style.display = 'none';
+        });
+
+        const authBtns = document.querySelector('.auth-buttons');
+        if (authBtns) authBtns.style.display = 'none';
+
+        // load data
+        loadDashboardData();
+    }
+
+    function hideDashboard() {
+        const dash = document.getElementById('dashboardPage');
+        if (!dash) return;
+        dash.style.display = 'none';
+        dash.setAttribute('aria-hidden','true');
+
+        // show main sections again
+        const showSelectors = ['.hero', '.features', '.services', '.stats', '.why-us', '.cta-section', 'footer', '#timezoneClock'];
+        showSelectors.forEach(sel => {
+            const el = document.querySelector(sel);
+            if (el) el.style.display = '';
+        });
+
+        const authBtns = document.querySelector('.auth-buttons');
+        if (authBtns) authBtns.style.display = '';
+    }
+
+    function loadDashboardData() {
+        // Load trackings: prefer server if available, fallback to localStorage
+        const trackingContainer = document.getElementById('trackingList');
+        trackingContainer.innerHTML = '';
+        const stored = localStorage.getItem('userTrackingIds');
+        let trackingIds = [];
+        // helper to render list and update map
+        function renderTrackings(arr, rawServerObjs){
+            trackingContainer.innerHTML = '';
+            if (!arr || arr.length===0) {
+                trackingContainer.innerHTML = '<li style="color:#666; padding:8px">No tracking IDs linked yet.</li>';
+                try { updateMapMarkers([]); } catch(e){}
+                return;
+            }
+            arr.forEach(item => {
+                const id = (typeof item === 'string') ? item : (item.id || 'unknown');
+                const status = (item && item.status) ? item.status : 'Demo';
+                const badgeClass = (status.toLowerCase().includes('deliv')) ? 'green' : (status.toLowerCase().includes('delay') ? 'orange' : 'orange');
+                const li = document.createElement('li');
+                li.className = 'tracking-item';
+                li.innerHTML = `<div><div class="tracking-id">${id}</div><div style="color:#888; font-size:13px">Status: <em>${status}</em></div></div><div><span class=\"status-badge ${badgeClass}\">${status}</span><div style=\"margin-top:8px\"><button class=\"btn btn-outline\" onclick=\"navigator.clipboard.writeText('${id}')\">Copy</button></div></div>`;
+                trackingContainer.appendChild(li);
+            });
+            try { updateMapMarkers(rawServerObjs || arr); } catch(e) { console.warn('Map update failed', e); }
+        }
+
+        const email = localStorage.getItem('userEmail') || '';
+        if (email) {
+            fetch(`http://localhost:3000/api/user/${encodeURIComponent(email)}/trackings`)
+                .then(r => r.json())
+                .then(data => {
+                    if (data && data.success && Array.isArray(data.trackings) && data.trackings.length>0) {
+                        // render using server objects (include lat/lng if present)
+                        renderTrackings(data.trackings.map(t=>({id:t.id,status:t.status||'Info'})), data.trackings);
+                        return;
+                    }
+                    // fallback to local
+                    try{ trackingIds = stored ? JSON.parse(stored) : []; }catch(e){ trackingIds = stored ? [stored] : []; }
+                    if (trackingIds.length===0) { const single = localStorage.getItem('userTrackingId'); if(single) trackingIds=[single]; }
+                    renderTrackings(trackingIds);
+                })
+                .catch(err => {
+                    console.warn('Failed to fetch server trackings, fallback to local', err);
+                    try{ trackingIds = stored ? JSON.parse(stored) : []; }catch(e){ trackingIds = stored ? [stored] : []; }
+                    if (trackingIds.length===0) { const single = localStorage.getItem('userTrackingId'); if(single) trackingIds=[single]; }
+                    renderTrackings(trackingIds);
+                });
+            return;
+        }
+
+        // No email -> local fallback
+        try{ trackingIds = stored ? JSON.parse(stored) : []; }catch(e){ trackingIds = stored ? [stored] : []; }
+        if (trackingIds.length===0) { const single = localStorage.getItem('userTrackingId'); if(single) trackingIds=[single]; }
+        renderTrackings(trackingIds);
+    }
+
+    function addTrackingFromInput() {
+        const input = document.getElementById('addTrackingInput');
+        const v = input.value && input.value.trim();
+        if (!v) return alert('Enter a tracking ID');
+        const email = localStorage.getItem('userEmail') || '';
+        if (email) {
+            fetch(`http://localhost:3000/api/user/${encodeURIComponent(email)}/trackings`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ trackingId: v })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data && data.success) {
+                    try { let arr = JSON.parse(localStorage.getItem('userTrackingIds')||'[]'); if(!arr.includes(v)) arr.push(v); localStorage.setItem('userTrackingIds', JSON.stringify(arr)); } catch(e) { localStorage.setItem('userTrackingIds', JSON.stringify([v])); }
+                    localStorage.setItem('userTrackingId', v);
+                    input.value = '';
+                    loadDashboardData();
+                } else {
+                    alert('Could not add on server, saved locally');
+                    try{ let arr = JSON.parse(localStorage.getItem('userTrackingIds')||'[]'); if(!arr.includes(v)) arr.push(v); localStorage.setItem('userTrackingIds', JSON.stringify(arr)); } catch(e){ localStorage.setItem('userTrackingIds', JSON.stringify([v])); }
+                    localStorage.setItem('userTrackingId', v);
+                    input.value = '';
+                    loadDashboardData();
+                }
+            })
+            .catch(err => {
+                console.warn('Add tracking failed, saving locally:', err);
+                try{ let arr = JSON.parse(localStorage.getItem('userTrackingIds')||'[]'); if(!arr.includes(v)) arr.push(v); localStorage.setItem('userTrackingIds', JSON.stringify(arr)); } catch(e){ localStorage.setItem('userTrackingIds', JSON.stringify([v])); }
+                localStorage.setItem('userTrackingId', v);
+                input.value = '';
+                loadDashboardData();
+            });
+            return;
+        }
+        // offline/local fallback
+        try{ let arr = JSON.parse(localStorage.getItem('userTrackingIds')||'[]'); if(!arr.includes(v)) arr.push(v); localStorage.setItem('userTrackingIds', JSON.stringify(arr)); } catch(e){ localStorage.setItem('userTrackingIds', JSON.stringify([v])); }
+        localStorage.setItem('userTrackingId', v);
+        input.value = '';
+        loadDashboardData();
+    }
+
+    function addTrackingIdToStore(trackingId) {
+        const key = 'userTrackingIds';
+        let arr = [];
+        const existing = localStorage.getItem(key);
+        if (existing) {
+            try { arr = JSON.parse(existing); } catch(e) { arr = [existing]; }
+        }
+        if (!arr.includes(trackingId)) arr.push(trackingId);
+        localStorage.setItem(key, JSON.stringify(arr));
+        // also maintain legacy single id
+        localStorage.setItem('userTrackingId', trackingId);
+    }
+
+    function switchDashboardTab(tab) {
+        const panels = ['overview','tracking','prices','profile'];
+        panels.forEach(p => {
+            const el = document.getElementById('dash-'+p);
+            if (el) el.style.display = (p===tab)?'block':'none';
+        });
+        // update menu active state
+        const items = document.querySelectorAll('.dashboard-menu li');
+        items.forEach(it => it.classList.remove('active'));
+        const menu = Array.from(document.querySelectorAll('.dashboard-menu li')).find(li => li.textContent.trim().toLowerCase().includes(tab));
+        if (menu) menu.classList.add('active');
+    }
+
+    // Timezone Clock Functions
+    function updateTimezoneClock() {
+        const now = new Date();
+        
+        // Get UTC time components
+        const utcHours = now.getUTCHours();
+        const utcMinutes = now.getUTCMinutes();
+        const utcSeconds = now.getUTCSeconds();
+
+        // Define timezones: [timezone name, UTC offset in hours, element ID]
+        const timezones = [
+            { name: 'EST', offset: -5, id: 'time-est' },
+            { name: 'GMT', offset: 0, id: 'time-gmt' },
+            { name: 'WAT', offset: 1, id: 'time-wat' },
+            { name: 'GST', offset: 4, id: 'time-gst' },
+            { name: 'SGT', offset: 8, id: 'time-sgt' },
+            { name: 'JST', offset: 9, id: 'time-jst' },
+            { name: 'AEDT', offset: 11, id: 'time-aedt' }
+        ];
+
+        timezones.forEach(tz => {
+            // Calculate timezone time
+            let tzHours = utcHours + tz.offset;
+            let tzMinutes = utcMinutes;
+            let tzSeconds = utcSeconds;
+
+            // Handle day overflow/underflow
+            if (tzHours >= 24) {
+                tzHours -= 24;
+            } else if (tzHours < 0) {
+                tzHours += 24;
+            }
+
+            // Format time as HH:MM:SS
+            const hours = String(tzHours).padStart(2, '0');
+            const minutes = String(tzMinutes).padStart(2, '0');
+            const seconds = String(tzSeconds).padStart(2, '0');
+            const timeString = `${hours}:${minutes}:${seconds}`;
+
+            // Update the display
+            const element = document.getElementById(tz.id);
+            if (element) {
+                element.textContent = timeString;
+            }
+        });
+    }
+
+    function toggleTimezoneClock() {
+        const clock = document.getElementById('timezoneClock');
+        const items = clock.querySelectorAll('.timezone-item');
+        const btn = clock.querySelector('.toggle-clock-btn');
+
+        if (clock.classList.contains('minimized')) {
+            // Expand
+            clock.classList.remove('minimized');
+            items.forEach(item => item.classList.remove('minimized'));
+            btn.textContent = '−';
+        } else {
+            // Minimize
+            clock.classList.add('minimized');
+            items.forEach(item => item.classList.add('minimized'));
+            btn.textContent = '+';
+        }
+    }
+
+        // Leaflet map utilities for embedded dashboard map
+        let map;
+        let mapMarkersObj = {};
+        let mapMarkerList = [];
+        let selectedMarkerLabel = null;
+
+        function initMap(){
+            if (map) return;
+            try{
+                map = L.map('map', { worldCopyJump: true }).setView([20,0], 2);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+            } catch(e) { console.warn('Leaflet init failed (maybe script not loaded)', e); }
+        }
+
+        function hashToLatLng(str){
+            let h = 0; for (let i=0;i<str.length;i++) h = (h<<5) - h + str.charCodeAt(i);
+            const lat = ((h % 180) - 0) + (h % 10)/10;
+            const lng = (((h>>3) % 360) - 0) + ((h>>2) % 10)/10;
+            const latitude = ((lat % 180) - 0);
+            const longitude = ((lng % 360) - 180);
+            return [Math.max(-85, Math.min(85, latitude)), ((longitude+540)%360)-180];
+        }
+
+        function updateMapMarkers(ids){
+            initMap();
+            // remove previous markers
+            try { mapMarkerList.forEach(m => map.removeLayer(m)); } catch(e){}
+            mapMarkerList = [];
+            mapMarkersObj = {};
+            selectedMarkerLabel = null;
+
+            if (!ids || ids.length === 0) return;
+
+            ids.forEach(item => {
+                let label, lat, lng, status;
+                if (typeof item === 'string') {
+                    label = item;
+                    [lat, lng] = hashToLatLng(item);
+                    status = 'Demo';
+                } else if (item && item.id) {
+                    label = item.id;
+                    status = item.status || 'Info';
+                    if (typeof item.lat === 'number' && typeof item.lng === 'number') {
+                        lat = item.lat; lng = item.lng;
+                    } else {
+                        [lat, lng] = hashToLatLng(item.id);
+                    }
+                }
+
+                if (typeof lat === 'number' && typeof lng === 'number') {
+                    const marker = L.marker([lat, lng], { title: label }).addTo(map).bindPopup(`<strong>${label}</strong><br>${status}`);
+                    marker.on('click', () => { highlightMarker(label); });
+                    mapMarkersObj[label] = marker;
+                    mapMarkerList.push(marker);
+                }
+            });
+
+            if (mapMarkerList.length === 1) {
+                const latlng = mapMarkerList[0].getLatLng();
+                map.setView(latlng, 6);
+                selectedMarkerLabel = mapMarkerList[0].options.title;
+                highlightMarker(selectedMarkerLabel);
+            } else if (mapMarkerList.length > 1) {
+                const group = L.featureGroup(mapMarkerList);
+                map.fitBounds(group.getBounds().pad(0.5));
+            }
+        }
+
+        function highlightMarker(label){
+            // Remove highlight from all
+            mapMarkerList.forEach(m => {
+                try { m.setIcon(L.icon({ iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png', iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png', shadowSize: [41, 41], shadowAnchor: [13, 41] })); } catch(e){}
+            });
+            
+            // Highlight selected
+            if (mapMarkersObj[label]) {
+                selectedMarkerLabel = label;
+                try { mapMarkersObj[label].setIcon(L.icon({ iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png', iconSize: [35, 55], iconAnchor: [17.5, 55], popupAnchor: [1, -35], shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png', shadowSize: [41, 41], shadowAnchor: [13, 41] })); mapMarkersObj[label].openPopup(); } catch(e){}
+            }
+        }
+
+        // Center map on a tracking ID (if we have marker, use it; otherwise compute demo coords)
+        function centerOnTracking(id){
+            try{ initMap(); }catch(e){}
+            if (!map) return;
+            if (mapMarkersObj[id]){
+                const m = mapMarkersObj[id];
+                map.setView(m.getLatLng(), 6);
+                try { m.openPopup(); highlightMarker(id); } catch(e){}
+                return;
+            }
+            const [lat,lng] = hashToLatLng(id);
+            map.setView([lat,lng], 6);
+            const tmp = L.marker([lat,lng]).addTo(map).bindPopup(`<strong>${id}</strong><br>Demo location`).openPopup();
+            setTimeout(()=>{ try{ map.removeLayer(tmp); }catch(e){} }, 5000);
+        }
+
+        // Delete (or mark deleted) a tracking ID. Calls server PUT to change status to 'Deleted', falls back to localStorage.
+        function deleteTracking(id){
+            if (!confirm('Delete tracking ID "' + id + '"? This cannot be undone.')) return;
+            const email = localStorage.getItem('userEmail') || '';
+            if (email) {
+                fetch(`http://localhost:3000/api/user/${encodeURIComponent(email)}/trackings/${encodeURIComponent(id)}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: 'Deleted' })
+                })
+                .then(r => r.json())
+                .then(data => {
+                    // remove from local store if present
+                    try{
+                        let arr = JSON.parse(localStorage.getItem('userTrackingIds') || '[]');
+                        arr = arr.filter(x => x !== id);
+                        localStorage.setItem('userTrackingIds', JSON.stringify(arr));
+                    }catch(e){}
+                    showUndoSnackbar(id);
+                    setTimeout(() => loadDashboardData(), 2000);
+                })
+                .catch(err => {
+                    console.warn('Failed to delete on server, removing locally', err);
+                    try{ let arr = JSON.parse(localStorage.getItem('userTrackingIds') || '[]'); arr = arr.filter(x => x !== id); localStorage.setItem('userTrackingIds', JSON.stringify(arr)); }catch(e){}
+                    showUndoSnackbar(id);
+                    setTimeout(() => loadDashboardData(), 2000);
+                });
+            } else {
+                try{ let arr = JSON.parse(localStorage.getItem('userTrackingIds') || '[]'); arr = arr.filter(x => x !== id); localStorage.setItem('userTrackingIds', JSON.stringify(arr)); }catch(e){}
+                showUndoSnackbar(id);
+                setTimeout(() => loadDashboardData(), 2000);
+            }
+        }
+
+        // Show undo snackbar after deletion
+        function showUndoSnackbar(trackingId){
+            const existing = document.getElementById('undoSnackbar');
+            if (existing) existing.remove();
+            
+            const snackbar = document.createElement('div');
+            snackbar.id = 'undoSnackbar';
+            snackbar.className = 'undo-snackbar';
+            snackbar.innerHTML = `<span>✓ Tracking "${trackingId}" deleted</span><button onclick="undoDelete('${trackingId}')">Undo</button>`;
+            document.body.appendChild(snackbar);
+            
+            setTimeout(() => {
+                try { snackbar.remove(); } catch(e){}
+            }, 5000);
+        }
+
+        function undoDelete(trackingId){
+            const email = localStorage.getItem('userEmail') || '';
+            if (email) {
+                fetch(`http://localhost:3000/api/user/${encodeURIComponent(email)}/trackings`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ trackingId })
+                })
+                .then(() => {
+                    try{ let arr = JSON.parse(localStorage.getItem('userTrackingIds') || '[]'); if(!arr.includes(trackingId)) arr.push(trackingId); localStorage.setItem('userTrackingIds', JSON.stringify(arr)); }catch(e){}
+                    loadDashboardData();
+                    const snackbar = document.getElementById('undoSnackbar');
+                    if (snackbar) snackbar.remove();
+                })
+                .catch(() => {
+                    try{ let arr = JSON.parse(localStorage.getItem('userTrackingIds') || '[]'); if(!arr.includes(trackingId)) arr.push(trackingId); localStorage.setItem('userTrackingIds', JSON.stringify(arr)); }catch(e){}
+                    loadDashboardData();
+                    const snackbar = document.getElementById('undoSnackbar');
+                    if (snackbar) snackbar.remove();
+                });
+            } else {
+                try{ let arr = JSON.parse(localStorage.getItem('userTrackingIds') || '[]'); if(!arr.includes(trackingId)) arr.push(trackingId); localStorage.setItem('userTrackingIds', JSON.stringify(arr)); }catch(e){}
+                loadDashboardData();
+                const snackbar = document.getElementById('undoSnackbar');
+                if (snackbar) snackbar.remove();
+            }
+        }
+
+        // Show/hide password globally (keeps behavior consistent)
+        function togglePassword(inputId, btn){
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            if (btn) btn.textContent = isPassword ? '👁️‍🗨️' : '👁️';
+            if (btn) btn.title = isPassword ? 'Hide password' : 'Show password';
+        }
+
+        // Sign-up tracking preview behavior (keeps preview in sync)
+        function updateSignUpTrackingPreview(){
+            const input = document.getElementById('signUpTracking');
+            const preview = document.getElementById('signUpTrackingPreview');
+            const pid = document.getElementById('previewId');
+            const pmeta = document.getElementById('previewMeta');
+            if (!input || !preview) return;
+            const v = (input.value || '').trim();
+            if (!v) { preview.style.display = 'none'; return; }
+            pid.textContent = v;
+            const statuses = ['Pending','In Transit','Delayed','Delivered'];
+            const idx = Math.abs(Array.from(v).reduce((s,c)=>s+c.charCodeAt(0),0)) % statuses.length;
+            pmeta.innerHTML = 'Status: <em>' + statuses[idx] + '</em>';
+            preview.style.display = 'flex';
+        }
+
+        document.addEventListener('DOMContentLoaded', ()=>{
+            const t = document.getElementById('signUpTracking');
+            if (t) t.addEventListener('input', updateSignUpTrackingPreview);
+        });
+</script>
+
+<!-- Dashboard-scoped tracking JS -->
+<script>
+    const dash_sampleData = {
+        'FMO-2024-001234': { trackingNumber: 'FMO-2024-001234', route: 'Los Angeles → Dallas', shipmentType: 'Ground Logistics', status: 'In Transit', estimatedDate: 'Dec 12, 2024', timeline: [ { stage: 'Pickup', location: 'Los Angeles, CA', time: 'Dec 8, 10:30 AM', completed: true }, { stage: 'In Transit', location: 'Phoenix, AZ', time: 'Dec 9, 2:15 PM', completed: true }, { stage: 'In Transit', location: 'El Paso, TX', time: 'Dec 10, 8:45 AM', completed: true }, { stage: 'Out for Delivery', location: 'Dallas, TX', time: 'Dec 12, 9:00 AM', completed: false }, { stage: 'Delivery', location: 'Dallas, TX', time: 'Dec 12, 5:00 PM (Expected)', completed: false } ] },
+        'FMO-2024-005678': { trackingNumber: 'FMO-2024-005678', route: 'New York → London', shipmentType: 'Air Freight', status: 'In Transit', estimatedDate: 'Dec 10, 2024', timeline: [ { stage: 'Pickup', location: 'New York, USA', time: 'Dec 6, 8:00 AM', completed: true }, { stage: 'Customs Cleared', location: 'JFK Airport', time: 'Dec 6, 2:30 PM', completed: true }, { stage: 'Loaded on Aircraft', location: 'JFK Airport', time: 'Dec 7, 1:00 AM', completed: true }, { stage: 'In Flight', location: 'Over Atlantic', time: 'Dec 7-8', completed: true }, { stage: 'Arrived at Destination', location: 'London, UK', time: 'Dec 9, 10:00 AM', completed: false }, { stage: 'Out for Delivery', location: 'London, UK', time: 'Dec 10, 2:00 PM (Expected)', completed: false } ] },
+        'FMO-2024-009999': { trackingNumber: 'FMO-2024-009999', route: 'Singapore → Rotterdam', shipmentType: 'Ocean Freight', status: 'Delivered', estimatedDate: 'Dec 1, 2024', timeline: [ { stage: 'Pickup', location: 'Singapore Port', time: 'Nov 15, 9:00 AM', completed: true }, { stage: 'Container Loaded', location: 'Port of Singapore', time: 'Nov 16, 3:00 PM', completed: true }, { stage: 'Vessel Departed', location: 'Singapore', time: 'Nov 17, 6:00 AM', completed: true }, { stage: 'At Sea', location: 'Indian Ocean', time: 'Nov 18-25', completed: true }, { stage: 'Port of Arrival', location: 'Rotterdam', time: 'Nov 28, 2:00 PM', completed: true }, { stage: 'Customs Cleared', location: 'Rotterdam', time: 'Nov 29, 10:30 AM', completed: true }, { stage: 'Delivered', location: 'Rotterdam, Netherlands', time: 'Dec 1, 11:00 AM', completed: true } ] }
+    };
+
+    function dash_searchTracking(){
+        const trackingNumber = document.getElementById('dashTrackingNumber').value.trim().toUpperCase();
+        const errorMessage = document.getElementById('dashErrorMessage');
+        if (!trackingNumber) {
+            errorMessage.textContent = '⚠️ Please enter a tracking number';
+            errorMessage.style.display = 'block';
+            return;
+        }
+        errorMessage.style.display = 'none';
+        
+        // Try server search endpoint first (searches all users' trackings)
+        fetch(`http://localhost:3000/api/trackings/search/${encodeURIComponent(trackingNumber)}`)
+            .then(r => r.json())
+            .then(data => {
+                if (data && data.tracking) {
+                    dash_displayTracking(data.tracking);
+                    // Highlight the marker for this tracking on the map
+                    try { highlightMarker(data.tracking.trackingNumber || trackingNumber); } catch(e) {}
+                    return;
+                }
+                // Fallback to sample data
+                if (dash_sampleData[trackingNumber]) {
+                    dash_displayTracking(dash_sampleData[trackingNumber]);
+                    try { highlightMarker(trackingNumber); } catch(e) {}
+                } else {
+                    errorMessage.textContent = `❌ Tracking ${trackingNumber} not found.`;
+                    errorMessage.style.display = 'block';
+                }
+            })
+            .catch(() => {
+                // Network error; try sample data as fallback
+                if (dash_sampleData[trackingNumber]) {
+                    dash_displayTracking(dash_sampleData[trackingNumber]);
+                    try { highlightMarker(trackingNumber); } catch(e) {}
+                } else {
+                    errorMessage.textContent = `❌ Tracking ${trackingNumber} not found.`;
+                    errorMessage.style.display = 'block';
+                }
+            });
+    }
+
+    function dash_loadSampleTracking(trackingNumber){
+        document.getElementById('dashTrackingNumber').value = trackingNumber;
+        try{ localStorage.setItem('lastTrackedNumber', trackingNumber); }catch(e){}
+        if (dash_sampleData[trackingNumber]) dash_displayTracking(dash_sampleData[trackingNumber]);
+    }
+
+    function dash_displayTracking(data){
+        const info = document.getElementById('dashTrackingInfo');
+        const badge = document.getElementById('dashStatusBadge');
+        const cls = data.status === 'Delivered' ? 'status-delivered' : (data.status === 'Customs Hold' ? 'status-pending' : 'status-in-transit');
+        badge.textContent = '📦 ' + data.status;
+        badge.className = 'status-badge ' + cls;
+        document.getElementById('dashTrackingNum').textContent = data.trackingNumber;
+        document.getElementById('dashRoute').textContent = data.route;
+        document.getElementById('dashShipmentType').textContent = data.shipmentType;
+        document.getElementById('dashEstimatedDate').textContent = data.estimatedDate;
+        const timeline = document.getElementById('dashTimeline'); timeline.innerHTML='';
+        data.timeline.forEach((item, idx)=>{
+            const div = document.createElement('div'); div.className='timeline-item';
+            const markerClass = item.completed ? 'completed' : 'pending';
+            const icon = item.completed ? '✓' : idx+1;
+            div.innerHTML = `
+                <div class="timeline-marker ${markerClass}">${icon}</div>
+                <div class="timeline-content">
+                    <h4>${item.stage}</h4>
+                    <p>${item.location}</p>
+                    <div class="timeline-time">${item.time}</div>
+                </div>
+            `;
+            timeline.appendChild(div);
+        });
+        info.style.display = 'block';
+        // update map markers and highlight the selected one
+        try{
+            updateMapMarkers([{ id: data.trackingNumber, status: data.status }]);
+            highlightMarker(data.trackingNumber);
+        }catch(e){}
+        try{ info.scrollIntoView({behavior:'smooth', block:'nearest'}); }catch(e){}
+    }
+
+    // allow Enter key in dashboard tracking input
+    document.addEventListener('DOMContentLoaded', ()=>{
+        const el = document.getElementById('dashTrackingNumber'); if (el) el.addEventListener('keypress', (e)=>{ if (e.key==='Enter') dash_searchTracking(); });
+        // prefill last tracked if available
+        try{ const last = localStorage.getItem('lastTrackedNumber'); if (last) document.getElementById('dashTrackingNumber').value = last; }catch(e){}
+    });
+</script>
+
+<!-- Tracking logic for Sign-In modal (namespaced functions) -->
+<script>
+    const tracking_sampleData = {
+        'FMO-2024-001234': { trackingNumber: 'FMO-2024-001234', route: 'Los Angeles → Dallas', shipmentType: 'Ground Logistics', status: 'In Transit', estimatedDate: 'Dec 12, 2024', timeline: [ { stage: 'Pickup', location: 'Los Angeles, CA', time: 'Dec 8, 10:30 AM', completed: true }, { stage: 'In Transit', location: 'Phoenix, AZ', time: 'Dec 9, 2:15 PM', completed: true }, { stage: 'In Transit', location: 'El Paso, TX', time: 'Dec 10, 8:45 AM', completed: true }, { stage: 'Out for Delivery', location: 'Dallas, TX', time: 'Dec 12, 9:00 AM', completed: false }, { stage: 'Delivery', location: 'Dallas, TX', time: 'Dec 12, 5:00 PM (Expected)', completed: false } ] },
+        'FMO-2024-005678': { trackingNumber: 'FMO-2024-005678', route: 'New York → London', shipmentType: 'Air Freight', status: 'In Transit', estimatedDate: 'Dec 10, 2024', timeline: [ { stage: 'Pickup', location: 'New York, USA', time: 'Dec 6, 8:00 AM', completed: true }, { stage: 'Customs Cleared', location: 'JFK Airport', time: 'Dec 6, 2:30 PM', completed: true }, { stage: 'Loaded on Aircraft', location: 'JFK Airport', time: 'Dec 7, 1:00 AM', completed: true }, { stage: 'In Flight', location: 'Over Atlantic', time: 'Dec 7-8', completed: true }, { stage: 'Arrived at Destination', location: 'London, UK', time: 'Dec 9, 10:00 AM', completed: false }, { stage: 'Out for Delivery', location: 'London, UK', time: 'Dec 10, 2:00 PM (Expected)', completed: false } ] },
+        'FMO-2024-009999': { trackingNumber: 'FMO-2024-009999', route: 'Singapore → Rotterdam', shipmentType: 'Ocean Freight', status: 'Delivered', estimatedDate: 'Dec 1, 2024', timeline: [ { stage: 'Pickup', location: 'Singapore Port', time: 'Nov 15, 9:00 AM', completed: true }, { stage: 'Container Loaded', location: 'Port of Singapore', time: 'Nov 16, 3:00 PM', completed: true }, { stage: 'Vessel Departed', location: 'Singapore', time: 'Nov 17, 6:00 AM', completed: true }, { stage: 'At Sea', location: 'Indian Ocean', time: 'Nov 18-25', completed: true }, { stage: 'Port of Arrival', location: 'Rotterdam', time: 'Nov 28, 2:00 PM', completed: true }, { stage: 'Customs Cleared', location: 'Rotterdam', time: 'Nov 29, 10:30 AM', completed: true }, { stage: 'Delivered', location: 'Rotterdam, Netherlands', time: 'Dec 1, 11:00 AM', completed: true } ] }
+    };
+
+    function tracking_searchTracking(){
+        const trackingNumber = document.getElementById('signInTrackingNumber').value.trim().toUpperCase();
+        const errorMessage = document.getElementById('signInErrorMessage');
+        if (!trackingNumber) {
+            errorMessage.textContent = '⚠️ Please enter a tracking number';
+            errorMessage.classList.add('show');
+            return;
+        }
+        errorMessage.classList.remove('show');
+        // Persist this tracking number as the last searched
+        try { localStorage.setItem('lastTrackedNumber', trackingNumber); } catch(e) { /* ignore */ }
+        if (tracking_sampleData[trackingNumber]) {
+            tracking_displayTracking(tracking_sampleData[trackingNumber]);
+        } else {
+            errorMessage.textContent = `❌ Tracking number "${trackingNumber}" not found. Try a sample below.`;
+            errorMessage.classList.add('show');
+            document.getElementById('signInTrackingInfo').classList.remove('active');
+        }
+    }
+
+    function tracking_loadSampleTracking(trackingNumber){
+        document.getElementById('signInTrackingNumber').value = trackingNumber;
+        const errorMessage = document.getElementById('signInErrorMessage');
+        // Persist this tracking number as the last searched
+        try { localStorage.setItem('lastTrackedNumber', trackingNumber); } catch(e) { /* ignore */ }
+        if (tracking_sampleData[trackingNumber]) {
+            tracking_displayTracking(tracking_sampleData[trackingNumber]);
+            if (errorMessage) errorMessage.classList.remove('show');
+        }
+    }
+
+    function tracking_displayTracking(data){
+        const trackingInfo = document.getElementById('signInTrackingInfo');
+        const statusBadge = document.getElementById('signInStatusBadge');
+        const statusClass = data.status === 'Delivered' ? 'status-delivered' : (data.status === 'Customs Hold' ? 'status-pending' : 'status-in-transit');
+        statusBadge.textContent = '📦 ' + data.status;
+        statusBadge.className = 'status-badge ' + statusClass;
+        document.getElementById('signInTrackingNum').textContent = data.trackingNumber;
+        document.getElementById('signInRoute').textContent = data.route;
+        document.getElementById('signInShipmentType').textContent = data.shipmentType;
+        document.getElementById('signInEstimatedDate').textContent = data.estimatedDate;
+        const timeline = document.getElementById('signInTimeline');
+        timeline.innerHTML = '';
+        data.timeline.forEach((item, index) => {
+            const timelineItem = document.createElement('div');
+            timelineItem.className = 'timeline-item';
+            const markerClass = item.completed ? 'completed' : 'pending';
+            const icon = item.completed ? '✓' : index + 1;
+            timelineItem.innerHTML = `\n                <div class="timeline-marker ${markerClass}">${icon}</div>\n                <div class="timeline-content">\n                    <h4>${item.stage}</h4>\n                    <p>${item.location}</p>\n                    <div class="timeline-time">${item.time}</div>\n                </div>\n            `;
+            timeline.appendChild(timelineItem);
+        });
+        trackingInfo.classList.add('active');
+        try{ trackingInfo.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }catch(e){}
+    }
+
+    // Allow Enter key to search inside modal
+    document.addEventListener('DOMContentLoaded', () => {
+        const el = document.getElementById('signInTrackingNumber');
+        if (el) el.addEventListener('keypress', (e) => { if (e.key === 'Enter') tracking_searchTracking(); });
+    });
+</script>
